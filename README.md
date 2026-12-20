@@ -1,9 +1,4 @@
-<h1 align="center">
-  <img src="images/onboarding_architecture.png" width="78%" alt="Secure xApp onboarding architecture" />
-  <br/>
-  Secure xApp Onboarding into Near-RT RIC
-</h1>
-
+<h1 align="center">Secure xApp Onboarding into Near-RT RIC</h1>
 <p align="center">
   <img src="https://img.shields.io/badge/O--RAN-Near--RT%20RIC-red" alt="O-RAN Near-RT RIC" />
   <img src="https://img.shields.io/badge/GPG-Descriptor%20Integrity-blue" alt="GPG" />
@@ -12,8 +7,6 @@
   <img src="https://img.shields.io/badge/X.509-SVID-orange" alt="X.509 SVID" />
   <img src="https://img.shields.io/badge/Kubernetes-Workload%20Orchestration-326CE5" alt="Kubernetes" />
 </p>
-
----
 
 ## Project Overview
 
@@ -37,7 +30,7 @@ The implementation is organized around three trust domains: the **Solution Provi
 ## Architecture
 
 <div align="center">
-  <img src="images/onboarding_architecture.png" alt="Solution Provider, SMO and Near-RT RIC architecture" width="95%" />
+  <img src="images/onboarding_architecture.png" alt="Solution Provider, SMO and Near-RT RIC architecture" width="75%" />
   <br/>
   <em>Figure 1. Secure xApp onboarding architecture across the Solution Provider, SMO and Near-RT RIC.</em>
 </div>
@@ -57,7 +50,7 @@ The Solution Provider prepares and signs the xApp artifacts.
 The descriptor package contains the xApp deployment metadata, including the xApp name, version and container image reference. The GPG public key and Cosign verification key are exchanged with the SMO through a trusted out-of-band channel before onboarding.
 
 <div align="center">
-  <img src="images/solution_provider_workflow.png" alt="Solution Provider artifact preparation and signing workflow" width="95%" />
+  <img src="images/solution_provider_workflow.png" alt="Solution Provider artifact preparation and signing workflow" width="65%" />
   <br/>
   <em>Figure 2. Artifact preparation, image signing, descriptor packaging and transfer at the Solution Provider.</em>
 </div>
@@ -86,7 +79,7 @@ The SMO does not accept a package merely because it was received from a known ne
 If GPG verification fails, the pipeline stops before descriptor processing or deployment orchestration. A package that fails verification must not proceed to the RIC.
 
 <div align="center">
-  <img src="images/smo_ingestion_results.png" alt="Successful SMO ingestion pipeline output" width="95%" />
+  <img src="images/smo_ingestion_results.png" alt="Successful SMO ingestion pipeline output" width="55%" />
   <br/>
   <em>Figure 3. Successful SMO ingestion showing the GPG, descriptor parsing and Cosign verification gates.</em>
 </div>
@@ -154,7 +147,7 @@ scp dos-detector-descriptor.tar.gz \
 ```
 
 <div align="center">
-  <img src="images/solution_provider_workflow.png" alt="Solution Provider packaging and transfer workflow" width="95%" />
+  <img src="images/solution_provider_workflow.png" alt="Solution Provider packaging and transfer workflow" width="75%" />
   <br/>
   <em>Figure 4. Solution Provider workflow.</em>
 </div>
@@ -232,7 +225,7 @@ k8s:pod-label:app:dos-detector
 All three selectors must match the pod metadata. A workload that does not match the registered namespace, ServiceAccount and pod label must not receive the corresponding SVID.
 
 <div align="center">
-  <img src="images/smo_spire_entry_workflow.png" alt="SMO and SPIRE registration workflow" width="90%" />
+  <img src="images/smo_spire_entry_workflow.png" alt="SMO and SPIRE registration workflow" width="60%" />
   <br/>
   <em>Figure 5. SMO-side SPIRE registration and orchestration workflow.</em>
 </div>
@@ -344,13 +337,13 @@ The generated files are:
 The main xApp container can then use the short-lived X.509 SVID and trust bundle to authenticate to Near-RT RIC platform services, including the RIC AppMgr, using mutual TLS.
 
 <div align="center">
-  <img src="images/near_rt_ric_workload_attestation.png" alt="Near-RT RIC workload attestation and SPIRE registration selectors" width="90%" />
+  <img src="images/near_rt_ric_workload_attestation.png" alt="Near-RT RIC workload attestation and SPIRE registration selectors" width="50%" />
   <br/>
   <em>Figure 6. Near-RT RIC workload attestation configuration.</em>
 </div>
 
 <div align="center">
-  <img src="images/xapp_deployment_attestation_results.png" alt="Successful xApp deployment and workload attestation output" width="95%" />
+  <img src="images/xapp_deployment_attestation_results.png" alt="Successful xApp deployment and workload attestation output" width="65%" />
   <br/>
   <em>Figure 7. Successful xApp deployment and workload attestation.</em>
 </div>
@@ -373,7 +366,7 @@ A deliberate tampering test was performed to validate the GPG verification gate.
 **Observed result:** Gate 1 detected the GPG signature mismatch and rejected the package. The pipeline stopped before descriptor parsing, image verification or deployment orchestration. The unverified artifacts were purged from the incoming/quarantine workspace.
 
 <div align="center">
-  <img src="images/gpg_integrity_tampering_test.png" alt="GPG verification rejects a tampered descriptor archive" width="95%" />
+  <img src="images/gpg_integrity_tampering_test.png" alt="GPG verification rejects a tampered descriptor archive" width="65%" />
   <br/>
   <em>Figure 8. GPG Gate 1 rejects a tampered descriptor archive.</em>
 </div>
@@ -391,13 +384,13 @@ The successful test run demonstrated that:
 - SPIRE issued a short-lived X.509 SVID and trust bundle to the workload.
 
 <div align="center">
-  <img src="images/smo_ingestion_results.png" alt="Successful cryptographic verification at the SMO" width="95%" />
+  <img src="images/smo_ingestion_results.png" alt="Successful cryptographic verification at the SMO" width="65%" />
   <br/>
   <em>Figure 9. Successful cryptographic verification at the SMO.</em>
 </div>
 
 <div align="center">
-  <img src="images/trusted_onboarding_results.png" alt="Successful SPIRE registration and onboarding result" width="95%" />
+  <img src="images/trusted_onboarding_results.png" alt="Successful SPIRE registration and onboarding result" width="65%" />
   <br/>
   <em>Figure 10. Successful SPIRE registration and trusted onboarding result.</em>
 </div>
